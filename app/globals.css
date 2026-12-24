@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-paper text-ink antialiased;
+  overflow-x: clip;
+}
+
+/* Barra de avance: solo transform, una línea de 2px */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ff2a85, #ffa52c);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 50;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: progress-grow linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes progress-grow {
+  to { transform: scaleX(1); }
+}
+
+/* Animaciones: solo transform y opacity */
+:root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+
+/* Portada: degradado y lettering gelatina */
+.hero-bg { background: radial-gradient(circle at 10% 100%, #ffa52c 0, transparent 45%), linear-gradient(135deg, #ff2a85 20%, #ff73a1 70%, #ffb8d1); }
+.jelly {
+  color: #fff5f8;
+  text-shadow: 0 -2px 0 #fff, 0 3px 0 #ffb8d1, 0 6px 0 #ff73a1, 0 9px 0 #c2116b, 0 18px 28px rgba(122, 10, 80, 0.45);
+}
+.word { display: inline-block; animation: pop 700ms var(--ease-out) both; }
+.word + .word { animation-delay: 80ms; }
+.intro { animation: rise 600ms var(--ease-out) 160ms both; }
+.logo { animation: pop 700ms var(--ease-out) both, float 6s ease-in-out 700ms infinite; }
+
+/* Adornos flotantes */
+.deco { position: absolute; pointer-events: none; animation: float 6s ease-in-out infinite; }
+.twinkle { animation: twinkle 3s ease-in-out infinite; }
+.orb { border-radius: 9999px; background: radial-gradient(circle at 32% 28%, #fff0c2, #ffa52c 45%, #ff73a1); }
+
+/* Botones gomita */
+.gummy { box-shadow: inset 0 3px 6px rgba(255,255,255,.55), 0 6px 14px rgba(194,17,107,.3); transition: transform 160ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .gummy:enabled:hover, a.gummy:hover { transform: translateY(-3px); } }
+.tab-in { animation: rise 250ms var(--ease-out) both; }
+
+@keyframes pop { from { opacity: 0; transform: scale(0.9); } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes float { 50% { translate: 0 -14px; } }
+@keyframes twinkle { 50% { opacity: .4; scale: .8; rotate: 20deg; } }
+
+/* Aparición al hacer scroll (RevealObserver pone data-fx) */
+[data-fx] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+}
+[data-fx="zoom"] { transform: translateY(48px) scale(0.92); }
+[data-fx="left"] { transform: translateX(-32px); }
+[data-fx="in"] { opacity: 1; transform: none; }
+
+a, button { -webkit-tap-highlight-color: transparent; }
+button:active, a[href="#reservar"]:active { scale: 0.97; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .word, .intro, .logo, .deco, .twinkle, .tab-in { animation: none; }
+  .gummy { transition: none; }
+  [data-fx] { transform: none; }
+  .scroll-progress { animation: none !important; }
+}
+
+:focus-visible {
+  outline: 2px solid #c2116b;
+  outline-offset: 3px;
+}
